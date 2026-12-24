@@ -22,9 +22,10 @@ import {
 } from "@tabler/icons-react";
 import Navigation from "@/components/Navigation/Navigation";
 import Photo from "@/components/Photo/Photo";
-import Link from "next/link";
 import Experience from "@/components/Experience/Experience";
+import BehanceProjects from "@/components/BehanceProjects/BehanceProjects";
 import Lang from "@/components/Lang/Lang";
+import TrackedLink from "@/components/TrackedLink/TrackedLink";
 import { getDictionary } from "@/localization/getDictionary";
 import ScrollRestorer from "./pageLogic";
 
@@ -80,15 +81,22 @@ export default async function Home({ params }: PageProps) {
             <div className={s.infoMiniText}>{dict.about.city}</div>
             <div className={s.infoMiniDivider}>|</div>
             <div className={cn(s.infoMiniText, s.infoMiniTextUnderline)}>
-              <Link href="https://t.me/radcor" target="_blank">
+              <TrackedLink
+                href="https://t.me/radcor"
+                target="_blank"
+                eventName="click_telegram"
+              >
                 Telegram
-              </Link>
+              </TrackedLink>
             </div>
             <div className={s.infoMiniDivider}>|</div>
             <div className={cn(s.infoMiniText, s.infoMiniTextUnderline)}>
-              <Link href="tel:+380665515131" target="_blank">
+              <TrackedLink
+                href="tel:+380665515131"
+                eventName="click_phone"
+              >
                 +38 (066) 551-51-31
-              </Link>
+              </TrackedLink>
             </div>
           </div>
 
@@ -200,14 +208,31 @@ export default async function Home({ params }: PageProps) {
                 key={idx}
                 item={exp}
                 side={idx % 2 === 0 ? "left" : "right"}
+                defaultExpanded={idx < 2}
               />
             ))
           ) : (
-            <Experience item={dict.experienceCompany} side="left" />
+            <Experience
+              item={dict.experienceCompany}
+              side="left"
+              defaultExpanded
+            />
           )}
         </div>
 
-        <h3 className={cn(s.title, s.jcc)}>{dict.end.title}</h3>
+        <h3 className={s.title} id="projects">
+          {dict.projects.title}
+        </h3>
+        <BehanceProjects
+          items={dict.projects.items}
+          openOnBehanceLabel={dict.projects.openOnBehance}
+          closeLabel={dict.projects.close}
+          viewCaseLabel={dict.projects.viewCase}
+        />
+
+        <h3 className={cn(s.title, s.jcc)} id="end">
+          {dict.end.title}
+        </h3>
       </div>
     </div>
   );

@@ -11,6 +11,7 @@ import {
 import {
   IconBriefcase2,
   IconDevicesCode,
+  IconFolder,
   IconLanguage,
   IconPalette,
   IconUser,
@@ -23,6 +24,7 @@ export default function Navigation() {
     <div className={s.nav}>
       <Link
         href="#about"
+        aria-label="About"
         onClick={(e) => {
           e.preventDefault();
           handleNavClick(
@@ -38,6 +40,7 @@ export default function Navigation() {
       </Link>
       <Link
         href="#languages"
+        aria-label="Languages"
         onClick={(e) => {
           e.preventDefault();
           handleNavClick(
@@ -53,6 +56,7 @@ export default function Navigation() {
       </Link>
       <Link
         href="#design"
+        aria-label="Design skills"
         onClick={(e) => {
           e.preventDefault();
           handleNavClick(
@@ -68,6 +72,7 @@ export default function Navigation() {
       </Link>
       <Link
         href="#dev"
+        aria-label="Development skills"
         onClick={(e) => {
           e.preventDefault();
           handleNavClick(
@@ -83,6 +88,7 @@ export default function Navigation() {
       </Link>
       <Link
         href="#exp"
+        aria-label="Experience"
         onClick={(e) => {
           e.preventDefault();
           handleNavClick(
@@ -95,6 +101,22 @@ export default function Navigation() {
         })}
       >
         <IconBriefcase2 className={s.icon} />
+      </Link>
+      <Link
+        href="#projects"
+        aria-label="Projects"
+        onClick={(e) => {
+          e.preventDefault();
+          handleNavClick(
+            e as unknown as React.MouseEvent<HTMLAnchorElement>,
+            "projects"
+          );
+        }}
+        className={cn(s.link, {
+          [s.linkActive]: active ? active === "projects" : undefined,
+        })}
+      >
+        <IconFolder className={s.icon} />
       </Link>
     </div>
   );

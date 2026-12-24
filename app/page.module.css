@@ -120,6 +120,9 @@ h3.title {
   font-style: normal;
   font-weight: 500;
   line-height: 26px;
+  cursor: default;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 .greedIcon {
   width: 24px;

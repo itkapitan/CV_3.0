@@ -4,6 +4,7 @@ import Link from "next/link";
 import s from "./Photo.module.css";
 import { IconBrandBehance, IconBrandDribbble } from "@tabler/icons-react";
 import { usePhotoGlitchCanvas } from "./PhotoLogic";
+import { trackEvent } from "@/lib/analytics";
 
 type Profile = {
   name: string;
@@ -39,7 +40,13 @@ export default function Photo({
             <Link
               href="https://www.behance.net/uiArchitect"
               target="_blank"
+              rel="noopener noreferrer"
               className={s.inlineLinkPill}
+              onClick={() =>
+                trackEvent("click_portfolio", {
+                  portfolio_target: "behance",
+                })
+              }
             >
               <IconBrandBehance size={18} />
               <span>Behance</span>
@@ -47,7 +54,13 @@ export default function Photo({
             <Link
               href="https://dribbble.com/uiArchitect"
               target="_blank"
+              rel="noopener noreferrer"
               className={s.inlineLinkPill}
+              onClick={() =>
+                trackEvent("click_portfolio", {
+                  portfolio_target: "dribbble",
+                })
+              }
             >
               <IconBrandDribbble size={18} />
               <span>Dribbble</span>
@@ -74,14 +87,28 @@ export default function Photo({
         <Link
           href="https://www.behance.net/uiArchitect"
           target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Behance"
           className={s.linkItem}
+          onClick={() =>
+            trackEvent("click_portfolio", {
+              portfolio_target: "behance",
+            })
+          }
         >
           <IconBrandBehance />
         </Link>
         <Link
           href="https://dribbble.com/uiArchitect"
           target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Dribbble"
           className={s.linkItem}
+          onClick={() =>
+            trackEvent("click_portfolio", {
+              portfolio_target: "dribbble",
+            })
+          }
         >
           <IconBrandDribbble />
         </Link>

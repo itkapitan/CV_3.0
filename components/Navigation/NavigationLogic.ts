@@ -11,6 +11,7 @@ export const SECTION_IDS = [
   "design",
   "dev",
   "exp",
+  "projects",
 ] as const;
 export type SectionId = (typeof SECTION_IDS)[number];
 
@@ -159,7 +160,8 @@ export function useActiveSection(
       manualIdRef.current = null;
     };
 
-    // Восстанавливаем позицию скролла (если сохранена) и начальную активную секцию
+    // Восстанавливаем позицию скролла (если сохранена) и планируем инициализацию активной секции
+    let initialActive: string | null = null;
     try {
       const savedTop =
         localStorage.getItem(SCROLL_STORAGE_KEY) ??
@@ -169,11 +171,11 @@ export function useActiveSection(
       }
       const fromHash = getInitialActiveFromHash(sectionIds);
       if (fromHash) {
-        setActive(fromHash);
+        initialActive = fromHash;
       } else {
         const savedActive = sessionStorage.getItem(ACTIVE_SECTION_STORAGE_KEY);
         if (savedActive && sectionIds.includes(savedActive)) {
-          setActive(savedActive);
+          initialActive = savedActive;
         }
       }
     } catch {}
@@ -185,8 +187,13 @@ export function useActiveSection(
     window.addEventListener("hashchange", onHashChange);
     window.addEventListener(NAV_MANUAL_SELECT_EVENT, onManualSelect);
 
-    // Инициализация после одного кадра, чтобы учесть возможный рестор скролла
-    requestAnimationFrame(update);
+    // Инициализация после одного кадра, чтобы учесть возможный рестор скролла и избежать синхронного setState в эффекте
+    const initRaf = requestAnimationFrame(() => {
+      if (initialActive) {
+        setActive(initialActive);
+      }
+      update();
+    });
 
     const onBeforeUnload = () => {
       try {
@@ -201,6 +208,7 @@ export function useActiveSection(
     window.addEventListener("pagehide", onBeforeUnload);
 
     return () => {
+      cancelAnimationFrame(initRaf);
       container.removeEventListener("scroll", onScroll);
       container.removeEventListener("wheel", onUserScroll);
       container.removeEventListener("touchstart", onUserScroll);

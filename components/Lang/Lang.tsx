@@ -4,57 +4,38 @@ import cn from "classnames";
 import s from "./Lang.module.css";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { buildLangHref, isActiveLang, saveContentScroll } from "./LangLogic";
+import {
+  buildLangHref,
+  isActiveLang,
+  saveContentScroll,
+  supportedLangs,
+  type Lang as LangCode,
+} from "./LangLogic";
+import { trackEvent } from "@/lib/analytics";
 
 export default function Lang() {
   const pathname = usePathname();
-  const enHref = buildLangHref("en", pathname);
-  const esHref = buildLangHref("es", pathname);
-  const uaHref = buildLangHref("ua", pathname);
-  const ruHref = buildLangHref("ru", pathname);
+
+  const handleLangClick = (target: LangCode) => {
+    saveContentScroll();
+    trackEvent("switch_language", { target_lang: target });
+  };
 
   return (
     <div className={s.lang}>
-      <Link
-        href={enHref}
-        scroll={false}
-        onClick={saveContentScroll}
-        className={cn(s.langLink, {
-          [s.langLinkActive]: isActiveLang("en", pathname),
-        })}
-      >
-        EN
-      </Link>
-      <Link
-        href={esHref}
-        scroll={false}
-        onClick={saveContentScroll}
-        className={cn(s.langLink, {
-          [s.langLinkActive]: isActiveLang("es", pathname),
-        })}
-      >
-        ES
-      </Link>
-      <Link
-        href={uaHref}
-        scroll={false}
-        onClick={saveContentScroll}
-        className={cn(s.langLink, {
-          [s.langLinkActive]: isActiveLang("ua", pathname),
-        })}
-      >
-        UA
-      </Link>
-      <Link
-        href={ruHref}
-        scroll={false}
-        onClick={saveContentScroll}
-        className={cn(s.langLink, {
-          [s.langLinkActive]: isActiveLang("ru", pathname),
-        })}
-      >
-        RU
-      </Link>
+      {supportedLangs.map((code) => (
+        <Link
+          key={code}
+          href={buildLangHref(code, pathname)}
+          scroll={false}
+          onClick={() => handleLangClick(code)}
+          className={cn(s.langLink, {
+            [s.langLinkActive]: isActiveLang(code, pathname),
+          })}
+        >
+          {code.toUpperCase()}
+        </Link>
+      ))}
     </div>
   );
 }

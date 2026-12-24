@@ -13,10 +13,12 @@ export function usePhotoGlitchCanvas(imageSrc: string) {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
     if (!ctx) return;
 
     let animationFrameId: number | null = null;
+    let hiddenTimerId: ReturnType<typeof setTimeout> | null = null;
+    let disposed = false;
     const img = new Image();
     img.src = imageSrc;
     img.crossOrigin = "anonymous";
@@ -31,12 +33,16 @@ export function usePhotoGlitchCanvas(imageSrc: string) {
     let regions: Region[] = [];
 
     const render = () => {
-      if (!canvas || !ctx || !img.complete) {
-        animationFrameId = requestAnimationFrame(render);
+      if (disposed) return;
+
+      if (document.hidden || (canvas.offsetParent === null && canvas.clientWidth === 0)) {
+        hiddenTimerId = setTimeout(() => {
+          if (!disposed) animationFrameId = requestAnimationFrame(render);
+        }, 500);
         return;
       }
 
-      if (canvas.offsetParent === null && canvas.clientWidth === 0) {
+      if (!canvas || !ctx || !img.complete) {
         animationFrameId = requestAnimationFrame(render);
         return;
       }
@@ -246,13 +252,25 @@ export function usePhotoGlitchCanvas(imageSrc: string) {
       animationFrameId = requestAnimationFrame(render);
     };
 
-    img.onload = () => {
-      animationFrameId = requestAnimationFrame(render);
+    const start = () => {
+      if (!disposed && animationFrameId === null) {
+        animationFrameId = requestAnimationFrame(render);
+      }
     };
 
+    if (img.complete) {
+      start();
+    } else {
+      img.onload = start;
+    }
+
     return () => {
+      disposed = true;
       if (animationFrameId !== null) {
         cancelAnimationFrame(animationFrameId);
+      }
+      if (hiddenTimerId !== null) {
+        clearTimeout(hiddenTimerId);
       }
     };
   }, [imageSrc]);

@@ -102,6 +102,64 @@
       "description": "After my first projects - one pet project and one commercial order for acquaintances - I went freelance to monetize my skills. I worked on projects of various formats: from purely design projects to a full turnkey development cycle. I implemented interfaces, did frontend and backend development, as well as full deployment of projects on domains and hosting."
     }
   ],
+  "projects": {
+    "title": "Projects",
+    "viewCase": "View case",
+    "openOnBehance": "Behance",
+    "close": "Close",
+    "items": [
+      {
+        "id": "255948161",
+        "title": "amobank — Identity, Design System & Banking App",
+        "description": "Ukrainian neobank by Asvio Bank built from scratch: tangram brand identity, scalable design system, cards, deposits, credit, P2P and IBAN transfers."
+      },
+      {
+        "id": "204268519",
+        "title": "Apex Drift — Racing Game UI/UX",
+        "description": "Mobile racing and drift game interface design: garage, car tuning, in-race HUD, shop, menus, and player progression."
+      },
+      {
+        "id": "202834893",
+        "title": "Frontline: Global Crisis — Game UI/UX",
+        "description": "Tactical military strategy mobile game UI/UX system with command dashboards, battle HUD, inventory, and mission screens."
+      },
+      {
+        "id": "183238899",
+        "title": "Nose Gun — Cartoon Game UI Kit",
+        "description": "Comprehensive cartoon-style mobile Game UI Kit & UX bundle in Figma: full game flows, popups, HUD elements, and reusable component sets."
+      },
+      {
+        "id": "180070091",
+        "title": "Stone Age — Game UI Kit",
+        "description": "Prehistoric-themed mobile game UI Kit and UX architecture designed in Figma with custom stylized menus, dialogs, and controls."
+      },
+      {
+        "id": "167327639",
+        "title": "Ne Banan — Mobile E-commerce App",
+        "description": "Mobile shopping app UI/UX for iOS: product discovery, catalog filtering, cart, checkout flow, and personal account."
+      },
+      {
+        "id": "138760503",
+        "title": "il Molino — Food Delivery Mobile App",
+        "description": "Mobile food-ordering and loyalty app UI/UX for the il Molino Italian pizzeria chain: menu, pizza builder, delivery, and order tracking."
+      },
+      {
+        "id": "115953839",
+        "title": "De'Longhi Shop — Mobile Store App",
+        "description": "Mobile e-commerce app UI/UX for De'Longhi coffee machines and appliances: catalog, product cards, cart, and streamlined checkout."
+      },
+      {
+        "id": "163952255",
+        "title": "Donuts Club — E-commerce Web Redesign",
+        "description": "Playful e-commerce website redesign for Donuts Club: catalog showcase, custom box builder, and conversion-oriented ordering flow."
+      },
+      {
+        "id": "160859571",
+        "title": "BIMP — CRM / ERP System",
+        "description": "B2B SaaS CRM/ERP product interface and design system from scratch: financial analytics dashboards, inventory, and operational modules."
+      }
+    ]
+  },
   "end": {
     "title": "The end - thank U for your attention 🫰"
   }

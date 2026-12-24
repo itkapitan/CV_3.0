@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Rubik } from "next/font/google";
 import "./globals.css";
-import ClarityInit from "./ClarityInit";
+import AnalyticsInit from "./AnalyticsInit";
 
 const rubik = Rubik({
   subsets: ["latin"],
@@ -28,8 +28,10 @@ export default function RootLayout({
 
   return (
     <html lang="en" data-theme={activeTheme}>
-      <body className={rubik.className}>{children}</body>
-      <ClarityInit />
+      <body className={rubik.className}>
+        {children}
+        <AnalyticsInit />
+      </body>
     </html>
   );
 }

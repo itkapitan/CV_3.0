@@ -19,7 +19,7 @@
   },
   "designSkills": {
     "title": "Habilidades en diseño",
-    "description": "Создаю масштабные дизайн-системы на основе токенов с гибкими вариациями компонентов, темами и адаптивными состояниями. Проектирую интерфейсы, которые понятны с первого взгляда, опираясь на исследования и тестирование. Веду проект от идеи до готового продукта, обеспечивая единый стиль и высокую скорость разработки."
+    "description": "Creo sistemas de diseño a gran escala basados en tokens con variaciones flexibles de componentes, temas y estados adaptativos. Diseño interfaces claras a primera vista, basadas en investigación y pruebas. Lidero cada proyecto desde la idea hasta el producto final, garantizando un estilo coherente y alta velocidad de desarrollo."
   },
   "devSkills": {
     "title": "Habilidades en desarrollo",
@@ -102,6 +102,64 @@
       "description": "Después de mis primeros proyectos (uno personal y otro comercial para unos conocidos), me lancé al mundo del freelance para monetizar mis habilidades. Trabajé en proyectos de diversos formatos: desde proyectos puramente de diseño hasta proyectos de desarrollo integral «llave en mano». Implementé interfaces, me dediqué al desarrollo front-end y back-end, así como al despliegue completo de proyectos en dominios y alojamiento web."
     }
   ],
+  "projects": {
+    "title": "Proyectos",
+    "viewCase": "Ver caso",
+    "openOnBehance": "Behance",
+    "close": "Cerrar",
+    "items": [
+      {
+        "id": "255948161",
+        "title": "amobank — Identidad, Sistema de Diseño y App Bancaria",
+        "description": "Neobanco ucraniano de Asvio Bank desde cero: identidad tangram, sistema de diseño escalable, tarjetas, depósitos, créditos y transferencias P2P e IBAN."
+      },
+      {
+        "id": "204268519",
+        "title": "Apex Drift — UI/UX de Juego de Carreras",
+        "description": "Interfaz para juego móvil de carreras y drift: garaje, personalización de autos, HUD en carrera, tienda, menús y progresión."
+      },
+      {
+        "id": "202834893",
+        "title": "Frontline: Global Crisis — Game UI/UX",
+        "description": "UI/UX de estrategia militar táctica móvil: paneles de mando, HUD de combate, inventario y pantallas de misiones."
+      },
+      {
+        "id": "183238899",
+        "title": "Nose Gun — Kit UI de Juego Cartoon",
+        "description": "Completo Game UI Kit en estilo cartoon creado en Figma: pantallas de juego, ventanas emergentes, elementos HUD y componentes reutilizables."
+      },
+      {
+        "id": "180070091",
+        "title": "Stone Age — Game UI Kit",
+        "description": "Sistema UI/UX y kit de interfaz para juego móvil ambientado en la Edad de Piedra: menús estilizados, diálogos y controles."
+      },
+      {
+        "id": "167327639",
+        "title": "Ne Banan — App Móvil de E-commerce",
+        "description": "Diseño UI/UX de app de compras para iOS: catálogo, filtros, ficha de producto, carrito y proceso de pago."
+      },
+      {
+        "id": "138760503",
+        "title": "il Molino — App Móvil de Comida a Domicilio",
+        "description": "App de pedidos y fidelización para la cadena de pizzerías il Molino: menú, personalización de pizzas, entrega y seguimiento."
+      },
+      {
+        "id": "115953839",
+        "title": "De'Longhi Shop — App Móvil de Tienda",
+        "description": "Diseño UI/UX de tienda móvil para cafeteras y electrodomésticos De'Longhi: catálogo, fichas de producto, carrito y compra rápida."
+      },
+      {
+        "id": "163952255",
+        "title": "Donuts Club — Rediseño Web E-commerce",
+        "description": "Rediseño web para Donuts Club: escaparate de productos, creador de cajas personalizadas y flujo de pedido optimizado."
+      },
+      {
+        "id": "160859571",
+        "title": "BIMP — Sistema CRM / ERP",
+        "description": "Sistema de diseño desde cero e interfaz B2B SaaS CRM/ERP: paneles de analítica financiera, inventario y módulos operativos."
+      }
+    ]
+  },
   "end": {
     "title": "Fin. Gracias por su atención. 🫰"
   }
